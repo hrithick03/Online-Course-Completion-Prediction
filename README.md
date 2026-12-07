@@ -17,5 +17,6 @@ An end-to-end Machine Learning and BI workflow that predicts student course comp
 
 ## Files
 - `online_course_completion_Hrithick_V.ipynb` — Google Colab notebook containing the full ML pipeline and Google Sheets export.
+- `Online_course_prediction.pbix` — Power BI Desktop report file for the dashboard visualization.
 - `prompt.txt` — CO-STAR formatted prompt used to create this project.
 - `images/powerbi_dashboard.jpg` — Power BI dashboard visualization screenshot.

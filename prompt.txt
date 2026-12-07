@@ -1,11 +1,31 @@
-Create a Google Colab notebook for an Online Course Completion Prediction project that integrates Machine Learning with Google Sheets and Power BI:
+# CO-STAR Prompt: Online Course Completion Prediction
 
-1. Authenticate with Google Sheets in Google Colab using `google.colab.auth` and `gspread`.
-2. Generate a synthetic dataset of 200 students (`STU_001` to `STU_200`) with features:
+## Context
+You are building an end-to-end Machine Learning and Business Intelligence (BI) workflow in Google Colab. The goal is to simulate student learning activity data, predict whether students will complete an online course, and automatically export the prediction results to Google Sheets so they can be connected directly to a Power BI dashboard for visualization.
+
+## Objective
+Create a Google Colab Python notebook that:
+1. Authenticates with Google Sheets using `google.colab.auth` and `gspread`.
+2. Generates a synthetic dataset of 200 students (`STU_001` to `STU_200`) with features:
    - `student_id`
    - `hours_spent` (uniform between 5 and 50)
    - `lessons_completed` (integer between 2 and 20)
    - `quizzes_passed` (integer between 1 and 10)
-   - `completed` (binary target derived from activity metrics: `(hours_spent * 0.4 + lessons_completed * 1.5 + quizzes_passed * 2.0) > 30`)
-3. Train a `LogisticRegression` model from `scikit-learn` on `hours_spent`, `lessons_completed`, and `quizzes_passed` to predict `predicted_completion` and `completion_probability` (rounded to 3 decimal places).
-4. Export the resulting DataFrame to a Google Sheet named `"Online_Course_Completion_Predictions"` (creating it if it doesn't exist, clearing existing content, and updating it with headers and rows) and print the shareable Google Sheets URL so it can be imported directly into Power BI for visualization.
+   - `completed` (binary target derived from `(hours_spent * 0.4 + lessons_completed * 1.5 + quizzes_passed * 2.0) > 30`)
+3. Trains a `LogisticRegression` model (`scikit-learn`) on `hours_spent`, `lessons_completed`, and `quizzes_passed` to generate `predicted_completion` and `completion_probability` (rounded to 3 decimal places).
+4. Exports the complete DataFrame to a Google Sheet named `"Online_Course_Completion_Predictions"` (creating it if needed, clearing previous data, and writing headers + rows) and prints the shareable Google Sheets URL for Power BI import.
+
+## Style
+Clean, modular, beginner-friendly Python code organized into clear Google Colab markdown and code cells with brief explanatory comments.
+
+## Tone
+Clear, instructional, and practical.
+
+## Audience
+Data science / ML learners and BI analysts who want a simple, reproducible pipeline from Python/Colab ML predictions to Google Sheets and Power BI dashboards.
+
+## Response
+Provide a runnable Google Colab notebook (`.ipynb`) structured into three sequential sections:
+1. Google Sheets Authentication
+2. Synthetic Data Generation & Logistic Regression Model Training
+3. Google Sheets Export & Shareable Power BI Link Output
